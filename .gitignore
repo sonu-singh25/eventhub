@@ -29,3 +29,7 @@ Thumbs.db
 # Playwright test artifacts
 playwright-report/
 test-results/
+
+# Local Claude Code settings and backups (may contain tokens)
+.claude/settings.local.json
+claude_copy/

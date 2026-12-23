@@ -5,6 +5,8 @@ export default defineConfig({
   timeout: 30_000,
   expect: { timeout: 5_000 },
   fullyParallel: false,
+  // All specs share one test account and clear its bookings, so files must not run in parallel either.
+  workers: 1,
   retries: 0,
   reporter: 'html',
 

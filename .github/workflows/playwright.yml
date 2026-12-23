@@ -66,18 +66,20 @@ jobs:
       # ── Run all Playwright tests ─────────────────────────────────────────────
       # Tests run against the live site defined in playwright.config.ts.
       # --reporter=html,line gives a browsable HTML report + inline line output.
-      # `|| true` ensures the artifact upload step always runs even if tests fail.
+      # A test failure fails the job; the upload step below still runs unless the run was cancelled.
       - name: Run Playwright tests
         run: npx playwright test --reporter=html,line
-        continue-on-error: true
+        env:
+          CI: 'true'
 
       # ── Upload HTML report as artifact ───────────────────────────────────────
       # The report is generated in playwright-report/ by the html reporter.
       # Retained for 30 days so the team can review results after a run.
       - name: Upload Playwright HTML report
         uses: actions/upload-artifact@v4
-        if: always()
+        if: ${{ !cancelled() }}
         with:
           name: playwright-report-${{ github.run_id }}
           path: playwright-report/
           retention-days: 30
+          if-no-files-found: warn
