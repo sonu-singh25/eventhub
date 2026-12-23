@@ -1,0 +1,13 @@
+name: Hello Workflow
+
+on:
+  push:
+  workflow_dispatch:        # adds a manual "Run workflow" button
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7          # a ready-made action
+      - run: echo "Hello from GitHub Actions"
+      - run: ls -la                        # shows your repo files on the runner
