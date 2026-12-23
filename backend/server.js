@@ -4,6 +4,7 @@ const { PORT } = require('./src/config/env');
 
 async function bootstrap() {
   try {
+	//
     // Verify DB connection before accepting traffic
     await prisma.$connect();
     console.log('✅ Database connected');
